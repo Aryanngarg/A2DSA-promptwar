@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import buildCardHandler from '../api/build-card.js';
 import healthHandler from '../api/health.js';
+import samplesHandler from '../api/samples.js';
 import sessionHandler from '../api/session.js';
 import turnHandler from '../api/turn.js';
 
@@ -10,7 +12,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
-// Load .env if present (for local development only)
 const envPath = path.join(ROOT_DIR, '.env');
 if (fs.existsSync(envPath)) {
   const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
@@ -59,6 +60,12 @@ const server = http.createServer(async (req, res) => {
   if (urlPath === '/api/health') {
     return healthHandler(req, res);
   }
+  if (urlPath === '/api/samples') {
+    return samplesHandler(req, res);
+  }
+  if (urlPath === '/api/build-card') {
+    return buildCardHandler(req, res);
+  }
   if (urlPath === '/api/session') {
     return sessionHandler(req, res);
   }
@@ -80,5 +87,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`AI Learning Companion running at http://localhost:${PORT}`);
+  console.log(`A2DSA Universal Tutor running at http://localhost:${PORT}`);
 });

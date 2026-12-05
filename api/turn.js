@@ -1,24 +1,20 @@
+import { readJsonBody } from '../lib/httpUtils.js';
+import { checkRateLimit } from '../lib/rateLimit.js';
 import { processTurn } from '../lib/tutorService.js';
-
-async function readJsonBody(req) {
-  if (req.body && typeof req.body === 'object') {
-    return req.body;
-  }
-  if (typeof req.body === 'string') {
-    return JSON.parse(req.body);
-  }
-  const chunks = [];
-  for await (const chunk of req) {
-    chunks.push(chunk);
-  }
-  const raw = Buffer.concat(chunks).toString('utf8');
-  return raw ? JSON.parse(raw) : {};
-}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed', code: 'METHOD_NOT_ALLOWED' });
+  }
+
+  const rate = checkRateLimit(req, { scope: 'turn', maxRequests: 30, windowMs: 60_000 });
+  if (!rate.allowed) {
+    res.setHeader('Retry-After', String(rate.retryAfterSeconds));
+    return res.status(429).json({
+      error: 'Too many requests. Please wait a few seconds before trying again.',
+      code: 'RATE_LIMITED',
+    });
   }
 
   let body;
@@ -41,7 +37,11 @@ export default async function handler(req, res) {
     });
     return res.status(200).json(result);
   } catch (err) {
-    if (err.code === 'TAMPERED_TOKEN' || err.code === 'INVALID_TOKEN') {
+    if (
+      err.code === 'TAMPERED_TOKEN' ||
+      err.code === 'INVALID_TOKEN' ||
+      err.code === 'TOKEN_EXPIRED'
+    ) {
       return res.status(401).json({ error: err.message, code: err.code });
     }
     if (err.code === 'RUN_FINISHED') {
