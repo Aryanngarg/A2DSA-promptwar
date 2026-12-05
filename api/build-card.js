@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   if (!rate.allowed) {
     res.setHeader('Retry-After', String(rate.retryAfterSeconds));
     return res.status(429).json({
-      error: 'Too many card generation requests. Please wait a moment and try again.',
+      error: 'Too many problem setup requests. Please wait a moment and try again.',
       code: 'RATE_LIMITED',
     });
   }
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: err.message, code: err.code || 'BAD_REQUEST' });
     }
     return res.status(502).json({
-      error: 'Could not generate a Concept Card right now. Please try again or pick a sample card.',
+      error: 'Could not prepare this problem right now. Please try again or pick a sample quest.',
       code: err.code || 'CARD_BUILD_FAILED',
     });
   }

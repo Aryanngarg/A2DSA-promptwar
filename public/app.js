@@ -1,17 +1,69 @@
+import { parseVoiceTranscriptCommand } from '/voiceCommands.js';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const ICON_PATHS = {
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  bulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  trending: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+  sprout: '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+  pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+  bug: '<path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  volumeOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  volumeOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
+  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
+  micOff: '<line x1="2" y1="2" x2="22" y2="22"/><path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><line x1="12" y1="19" x2="12" y2="22"/>',
+  shieldCheck: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+};
+
+function createSvgIcon(name, size = 16) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.classList.add('ui-icon');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = ICON_PATHS[name] || ICON_PATHS.code;
+  return svg;
+}
+
+const SAMPLE_TYPE_META = {
+  explain: { icon: 'book', cls: 'mode-icon-teal' },
+  code: { icon: 'terminal', cls: 'mode-icon-blue' },
+  debug: { icon: 'bug', cls: 'mode-icon-rose' },
+  predict_output: { icon: 'cpu', cls: 'mode-icon-amber' },
+};
+
 const TAG_CONFIG = {
-  CLARIFY: { text: 'Quick question', cls: 'bubble-tag-clarify' },
-  HINT_1: { text: '💡 Hint 1', cls: 'bubble-tag-hint' },
-  HINT_2: { text: '💡 Hint 2', cls: 'bubble-tag-hint' },
-  HINT_3: { text: '💡 Hint 3', cls: 'bubble-tag-hint' },
-  REDIRECT: { text: 'Back to the quest', cls: 'bubble-tag-redirect' },
-  REVEAL_SOLUTION: { text: 'Complete Solution', cls: 'bubble-tag-complete' },
-  ACCEPT_AND_SUMMARISE: { text: 'Quest Complete', cls: 'bubble-tag-complete' },
+  CLARIFY: { text: 'Quick question', cls: 'bubble-tag-clarify', icon: 'help' },
+  HINT_1: { text: 'Hint 1', cls: 'bubble-tag-hint', icon: 'bulb' },
+  HINT_2: { text: 'Hint 2', cls: 'bubble-tag-hint', icon: 'bulb' },
+  HINT_3: { text: 'Hint 3', cls: 'bubble-tag-hint', icon: 'bulb' },
+  REDIRECT: { text: 'Back to the quest', cls: 'bubble-tag-redirect', icon: 'compass' },
+  REVEAL_SOLUTION: { text: 'Complete Solution', cls: 'bubble-tag-complete', icon: 'check' },
+  ACCEPT_AND_SUMMARISE: { text: 'Quest Complete', cls: 'bubble-tag-complete', icon: 'award' },
 };
 
 const TROPHY_CONFIG = {
-  'Demonstrated Understanding': { cls: 'trophy-gold', icon: '★' },
-  Developing: { cls: 'trophy-silver', icon: '↗' },
-  'Getting Started': { cls: 'trophy-bronze', icon: '🌱' },
+  'Demonstrated Understanding': { cls: 'trophy-gold', icon: 'award' },
+  Developing: { cls: 'trophy-silver', icon: 'trending' },
+  'Getting Started': { cls: 'trophy-bronze', icon: 'sprout' },
 };
 
 const KEYWORDS = new Set([
@@ -25,7 +77,6 @@ const state = {
   languages: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'C#', 'Go', 'Rust', 'SQL', 'Pseudocode', 'Other'],
   difficulties: ['Beginner', 'Intermediate', 'Advanced'],
   activeCard: null,
-  draftBuilderResult: null,
   token: null,
   turnCount: 0,
   maxTurns: 4,
@@ -43,20 +94,37 @@ const state = {
   foundIndex: null,
   replayIndex: -1,
   replayTimer: null,
+  chatHistory: [],
+  chatLoading: false,
+  chatAutoSpeak: false,
+  chatVoiceController: null,
+  arenaVoiceController: null,
+  solverSteps: [],
+  solverFoundIndex: null,
+  solverReplayIndex: -1,
+  solverReplayTimer: null,
 };
 
 const els = {
   headerSubtitle: document.getElementById('header-subtitle'),
+  navHomeBtn: document.getElementById('nav-home-btn'),
+  navSolverBtn: document.getElementById('nav-solver-btn'),
+  navChatBtn: document.getElementById('nav-chat-btn'),
+  navBuilderBtn: document.getElementById('nav-builder-btn'),
   themeToggleBtn: document.getElementById('theme-toggle-btn'),
+  themeToggleIcon: document.getElementById('theme-toggle-icon'),
   themeToggleLabel: document.getElementById('theme-toggle-label'),
   soundToggleBtn: document.getElementById('sound-toggle-btn'),
+  soundToggleIcon: document.getElementById('sound-toggle-icon'),
   soundToggleLabel: document.getElementById('sound-toggle-label'),
   fallbackBanner: document.getElementById('fallback-banner'),
   confettiCanvas: document.getElementById('confetti-canvas'),
 
   startScreen: document.getElementById('start-screen'),
   sampleCardsGrid: document.getElementById('sample-cards-grid'),
+  openSolverBtn: document.getElementById('open-solver-btn'),
   openBuilderBtn: document.getElementById('open-builder-btn'),
+  openFreechatBtn: document.getElementById('open-freechat-btn'),
 
   builderScreen: document.getElementById('builder-screen'),
   builderBackBtn: document.getElementById('builder-back-btn'),
@@ -67,29 +135,10 @@ const els = {
   builderLanguage: document.getElementById('builder-language'),
   builderDifficulty: document.getElementById('builder-difficulty'),
   builderType: document.getElementById('builder-type'),
-  builderReference: document.getElementById('builder-reference'),
   builderError: document.getElementById('builder-error'),
   builderErrorText: document.getElementById('builder-error-text'),
   generateCardBtn: document.getElementById('generate-card-btn'),
   builderLoading: document.getElementById('builder-loading'),
-
-  builderReview: document.getElementById('builder-review'),
-  verifyStatusPill: document.getElementById('verify-status-pill'),
-  verifyWarningBox: document.getElementById('verify-warning-box'),
-  confirmUnverifiedCheckbox: document.getElementById('confirm-unverified-checkbox'),
-  reviewTitle: document.getElementById('review-title'),
-  reviewObjective: document.getElementById('review-objective'),
-  reviewStatement: document.getElementById('review-statement'),
-  reviewRubricList: document.getElementById('review-rubric-list'),
-  reviewHint1: document.getElementById('review-hint1'),
-  reviewHint2: document.getElementById('review-hint2'),
-  reviewHint3: document.getElementById('review-hint3'),
-  reviewReference: document.getElementById('review-reference'),
-  reviewFacts: document.getElementById('review-facts'),
-  reviewNotes: document.getElementById('review-notes'),
-  teacherViewDetails: document.getElementById('teacher-view-details'),
-  regenerateCardBtn: document.getElementById('regenerate-card-btn'),
-  startTutoringBtn: document.getElementById('start-tutoring-btn'),
 
   arenaScreen: document.getElementById('arena-screen'),
   questHeading: document.getElementById('quest-heading'),
@@ -126,6 +175,10 @@ const els = {
   charCounter: document.getElementById('char-counter'),
   submitBtn: document.getElementById('submit-btn'),
   showSolutionBtn: document.getElementById('show-solution-btn'),
+  arenaVoiceBtn: document.getElementById('arena-voice-btn'),
+  arenaVoiceIcon: document.getElementById('arena-voice-icon'),
+  arenaVoiceLabel: document.getElementById('arena-voice-label'),
+  arenaVoiceStatus: document.getElementById('arena-voice-status'),
   topResetBtn: document.getElementById('top-reset-btn'),
   newRunBtn: document.getElementById('new-run-btn'),
 
@@ -140,6 +193,57 @@ const els = {
   solutionTableWrap: document.getElementById('solution-table-wrap'),
   solutionTableBody: document.getElementById('solution-table-body'),
   finalResultLine: document.getElementById('final-result-line'),
+
+  freechatScreen: document.getElementById('freechat-screen'),
+  freechatTranscript: document.getElementById('freechat-transcript'),
+  freechatThinking: document.getElementById('freechat-thinking'),
+  freechatThinkingLabel: document.getElementById('freechat-thinking-label'),
+  freechatError: document.getElementById('freechat-error'),
+  freechatErrorText: document.getElementById('freechat-error-text'),
+  freechatDismissErrorBtn: document.getElementById('freechat-dismiss-error-btn'),
+  freechatForm: document.getElementById('freechat-form'),
+  freechatInput: document.getElementById('freechat-input'),
+  freechatCharCounter: document.getElementById('freechat-char-counter'),
+  chatSendBtn: document.getElementById('chat-send-btn'),
+  chatAnalyzeBtn: document.getElementById('chat-analyze-btn'),
+  chatClearBtn: document.getElementById('chat-clear-btn'),
+  chatSpeakToggle: document.getElementById('chat-speak-toggle'),
+  chatSpeakLabel: document.getElementById('chat-speak-label'),
+  chatStarterChips: document.getElementById('chat-starter-chips'),
+  voicePanel: document.getElementById('voice-panel'),
+  voiceStatusBadge: document.getElementById('voice-status-badge'),
+  voiceLivePreview: document.getElementById('voice-live-preview'),
+  chatVoiceBtn: document.getElementById('chat-voice-btn'),
+  chatVoiceIcon: document.getElementById('chat-voice-icon'),
+  chatVoiceLabel: document.getElementById('chat-voice-label'),
+
+  arenaOpenSolverBtn: document.getElementById('arena-open-solver-btn'),
+  solverScreen: document.getElementById('solver-screen'),
+  solverPresets: document.getElementById('solver-presets'),
+  solverForm: document.getElementById('solver-form'),
+  solverQuestion: document.getElementById('solver-question'),
+  solverVariant: document.getElementById('solver-variant'),
+  solverArray: document.getElementById('solver-array'),
+  solverTarget: document.getElementById('solver-target'),
+  solverLanguage: document.getElementById('solver-language'),
+  solverError: document.getElementById('solver-error'),
+  solverErrorText: document.getElementById('solver-error-text'),
+  solverSubmitBtn: document.getElementById('solver-submit-btn'),
+  solverLoading: document.getElementById('solver-loading'),
+  solverResultCard: document.getElementById('solver-result-card'),
+  solverPatternLabel: document.getElementById('solver-pattern-label'),
+  solverTimeBadge: document.getElementById('solver-time-badge'),
+  solverSpaceBadge: document.getElementById('solver-space-badge'),
+  solverAnswerSummary: document.getElementById('solver-answer-summary'),
+  solverTilesSection: document.getElementById('solver-tiles-section'),
+  solverTilesContainer: document.getElementById('solver-tiles-container'),
+  solverReplayPlayBtn: document.getElementById('solver-replay-play-btn'),
+  solverReplayNextBtn: document.getElementById('solver-replay-next-btn'),
+  solverReplayStatus: document.getElementById('solver-replay-status'),
+  solverTableWrap: document.getElementById('solver-table-wrap'),
+  solverTableBody: document.getElementById('solver-table-body'),
+  solverExplanation: document.getElementById('solver-explanation'),
+  solverCodeBlock: document.getElementById('solver-code-block'),
 };
 
 function prefersReducedMotion() {
@@ -183,7 +287,7 @@ function launchConfetti() {
 
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  const colors = ['#6C5CE7', '#00C2A8', '#FFC93C', '#FF6B6B', '#4DA8FF'];
+  const colors = ['#0D9488', '#2563EB', '#F59E0B', '#E11D48', '#14B8A6'];
   const pieces = Array.from({ length: 70 }, () => ({
     x: Math.random() * canvas.width,
     y: -15 - Math.random() * 120,
@@ -302,8 +406,29 @@ function showScreen(screenName) {
   els.startScreen.hidden = screenName !== 'start';
   els.builderScreen.hidden = screenName !== 'builder';
   els.arenaScreen.hidden = screenName !== 'arena';
+  els.freechatScreen.hidden = screenName !== 'freechat';
+  els.solverScreen.hidden = screenName !== 'solver';
+
+  els.navHomeBtn?.classList.toggle('is-active', screenName === 'start');
+  els.navSolverBtn?.classList.toggle('is-active', screenName === 'solver');
+  els.navChatBtn?.classList.toggle('is-active', screenName === 'freechat');
+  els.navBuilderBtn?.classList.toggle('is-active', screenName === 'builder');
+
   if (screenName !== 'arena') {
     els.fallbackBanner.hidden = true;
+  }
+  if (screenName === 'freechat') {
+    els.headerSubtitle.textContent = 'AI Chat Assistant · General Q&A & Voice Solution Analysis';
+  } else if (screenName === 'solver') {
+    els.headerSubtitle.textContent = 'Universal Binary Search Solver · All Variants & Live Trace';
+  } else if (screenName === 'start' || screenName === 'builder') {
+    els.headerSubtitle.textContent = "Universal Coding & DSA Tutor · Teach, Don't Tell";
+  }
+  if (screenName !== 'freechat') {
+    state.chatVoiceController?.stop();
+  }
+  if (screenName !== 'arena') {
+    state.arenaVoiceController?.stop();
   }
 }
 
@@ -314,6 +439,14 @@ function renderSampleCards() {
     cardEl.className = 'game-card sample-card';
 
     const top = document.createElement('div');
+    const cardTopRow = document.createElement('div');
+    cardTopRow.className = 'sample-card-top';
+
+    const typeMeta = SAMPLE_TYPE_META[sample.problem_type] || SAMPLE_TYPE_META.code;
+    const typeIconBox = document.createElement('span');
+    typeIconBox.className = `sample-type-icon ${typeMeta.cls}`;
+    typeIconBox.appendChild(createSvgIcon(typeMeta.icon, 19));
+
     const badges = document.createElement('div');
     badges.className = 'sample-card-badges';
 
@@ -326,6 +459,14 @@ function renderSampleCards() {
     typeBadge.textContent = sample.problem_type.replace('_', ' ');
 
     badges.append(langBadge, typeBadge);
+    if (sample.difficulty) {
+      const diffBadge = document.createElement('span');
+      diffBadge.className = 'meta-badge meta-badge-diff';
+      diffBadge.textContent = sample.difficulty;
+      badges.appendChild(diffBadge);
+    }
+
+    cardTopRow.append(typeIconBox, badges);
 
     const title = document.createElement('h3');
     title.textContent = sample.title;
@@ -333,12 +474,14 @@ function renderSampleCards() {
     const desc = document.createElement('p');
     desc.textContent = sample.learning_objective;
 
-    top.append(badges, title, desc);
+    top.append(cardTopRow, title, desc);
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'game-btn game-btn-primary';
-    btn.textContent = 'Play Quest';
+    const btnText = document.createElement('span');
+    btnText.textContent = 'Play Quest';
+    btn.append(createSvgIcon('play', 16), btnText);
     btn.addEventListener('click', () => startSession({ sampleId: sample.id }));
 
     cardEl.append(top, btn);
@@ -375,105 +518,112 @@ function showBuilderError(msg) {
   els.builderError.hidden = false;
 }
 
-function renderBuilderReview(buildResult) {
-  const { card, verified, verificationStatus } = buildResult;
-  state.draftBuilderResult = buildResult;
+async function handleCreateOwnProblem() {
+  showBuilderError('');
+  els.builderLoading.hidden = false;
+  els.generateCardBtn.disabled = true;
 
-  els.reviewTitle.value = card.title;
-  els.reviewObjective.value = card.learning_objective;
-  els.reviewStatement.value = card.problem_statement;
-  els.reviewHint1.value = card.hint_plan.hint1_direction;
-  els.reviewHint2.value = card.hint_plan.hint2_direction;
-  els.reviewHint3.value = card.hint_plan.hint3_direction || '';
-  els.reviewReference.value = card.reference_answer;
-  els.reviewFacts.value = (card.final_answer_facts || []).join(', ');
-  els.reviewNotes.value = card.notes || '';
-  els.teacherViewDetails.open = false;
-
-  els.reviewRubricList.innerHTML = '';
-  card.rubric.forEach((item, idx) => {
-    const row = document.createElement('div');
-    row.className = 'rubric-edit-row';
-    row.dataset.rubricId = item.id;
-
-    const reqInput = document.createElement('input');
-    reqInput.type = 'text';
-    reqInput.className = 'rubric-req-input';
-    reqInput.value = item.requirement;
-    reqInput.setAttribute('aria-label', `Rubric requirement ${idx + 1}`);
-
-    const factsInput = document.createElement('input');
-    factsInput.type = 'text';
-    factsInput.className = 'rubric-facts-input';
-    factsInput.value = (item.key_facts || []).join(', ');
-    factsInput.setAttribute('aria-label', `Rubric key facts ${idx + 1}`);
-
-    row.append(reqInput, factsInput);
-    els.reviewRubricList.appendChild(row);
-  });
-
-  if (verificationStatus === 'user_supplied') {
-    els.verifyStatusPill.className = 'verify-pill is-verified';
-    els.verifyStatusPill.textContent = 'Using your reference solution';
-    els.verifyWarningBox.hidden = true;
-    els.startTutoringBtn.disabled = false;
-  } else if (verified) {
-    els.verifyStatusPill.className = 'verify-pill is-verified';
-    els.verifyStatusPill.textContent = '✓ Independently verified';
-    els.verifyWarningBox.hidden = true;
-    els.startTutoringBtn.disabled = false;
-  } else {
-    els.verifyStatusPill.className = 'verify-pill is-warning';
-    els.verifyStatusPill.textContent = 'Needs review';
-    els.verifyWarningBox.hidden = false;
-    els.confirmUnverifiedCheckbox.checked = false;
-    els.startTutoringBtn.disabled = true;
+  try {
+    const res = await fetch('/api/build-card', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        problemText: els.builderProblemText.value,
+        language: els.builderLanguage.value,
+        difficulty: els.builderDifficulty.value,
+        problemType: els.builderType.value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data?.card) {
+      throw new Error(data.error || 'Could not prepare this problem.');
+    }
+    await startSession({ card: data.card });
+  } catch (err) {
+    showBuilderError(err.message || 'Failed to prepare problem.');
+  } finally {
+    els.builderLoading.hidden = true;
+    els.generateCardBtn.disabled = false;
   }
-
-  els.builderReview.hidden = false;
-  els.builderReview.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'nearest',
-  });
 }
 
-function collectEditedCardFromReview() {
-  const base = state.draftBuilderResult.card;
-  const rubricRows = Array.from(els.reviewRubricList.querySelectorAll('.rubric-edit-row'));
-  const rubric = rubricRows.map((row, idx) => {
-    const reqVal = row.querySelector('.rubric-req-input').value.trim();
-    const factsRaw = row.querySelector('.rubric-facts-input').value;
-    const key_facts = factsRaw
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    return {
-      id: row.dataset.rubricId || `r${idx + 1}`,
-      requirement: reqVal || base.rubric[idx]?.requirement || 'Requirement',
-      key_facts: key_facts.length ? key_facts : base.rubric[idx]?.key_facts || ['reasoning'],
-    };
+function createArrayTilesScroll(values, rowId, label = 'Array tiles') {
+  const scroll = document.createElement('div');
+  scroll.className = 'tiles-scroll';
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', label);
+
+  const row = document.createElement('div');
+  row.className = 'tiles-row';
+  if (rowId) row.id = rowId;
+  row.style.gridTemplateColumns = `repeat(${values.length}, minmax(34px, 1fr))`;
+
+  values.forEach((val, i) => {
+    const tile = document.createElement('div');
+    tile.className = `tile tile-c${i % 9}`;
+    tile.dataset.index = String(i);
+
+    const bracket = document.createElement('span');
+    bracket.className = 'tile-bracket';
+    bracket.setAttribute('aria-hidden', 'true');
+
+    const idxSpan = document.createElement('span');
+    idxSpan.className = 'tile-idx';
+    idxSpan.textContent = String(i);
+
+    const valSpan = document.createElement('span');
+    valSpan.className = 'tile-val';
+    valSpan.textContent = String(val);
+
+    const chk = document.createElement('span');
+    chk.className = 'tile-check';
+    chk.setAttribute('aria-hidden', 'true');
+    chk.textContent = '✓';
+
+    tile.append(bracket, idxSpan, valSpan, chk);
+    row.appendChild(tile);
   });
 
-  const final_answer_facts = els.reviewFacts.value
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
+  scroll.appendChild(row);
+  return scroll;
+}
 
-  return {
-    ...base,
-    title: els.reviewTitle.value.trim() || base.title,
-    learning_objective: els.reviewObjective.value.trim() || base.learning_objective,
-    problem_statement: els.reviewStatement.value.trim() || base.problem_statement,
-    notes: els.reviewNotes.value.trim(),
-    rubric,
-    hint_plan: {
-      hint1_direction: els.reviewHint1.value.trim() || base.hint_plan.hint1_direction,
-      hint2_direction: els.reviewHint2.value.trim() || base.hint_plan.hint2_direction,
-      hint3_direction: els.reviewHint3.value.trim() || base.hint_plan.hint3_direction,
-    },
-    reference_answer: els.reviewReference.value.trim() || base.reference_answer,
-    final_answer_facts,
-  };
+function applyStepToTileRow(rowSelector, step, foundIndex, isFinalStep) {
+  const tiles = Array.from(document.querySelectorAll(`${rowSelector} .tile`));
+  const isFoundStep = foundIndex !== null && step.mid === foundIndex && isFinalStep;
+
+  for (const tile of tiles) {
+    const idx = Number(tile.dataset.index);
+    tile.classList.remove('is-discarded', 'is-mid', 'is-found');
+    const bracket = tile.querySelector('.tile-bracket');
+    const markers = [];
+    if (idx === step.low) markers.push('[low');
+    if (idx === step.high) markers.push('high]');
+    if (bracket) bracket.textContent = markers.join(' ');
+
+    if (idx < step.low || idx > step.high) {
+      tile.classList.add('is-discarded');
+    }
+    if (idx === step.mid) {
+      tile.classList.add('is-mid');
+      if (isFoundStep) {
+        tile.classList.add('is-found');
+      }
+    }
+  }
+}
+
+function renderTraceTableRows(tbodyEl, steps) {
+  tbodyEl.innerHTML = '';
+  for (const row of steps) {
+    const tr = document.createElement('tr');
+    for (const val of [row.iteration, row.low, row.high, row.mid, row.value, row.decision]) {
+      const td = document.createElement('td');
+      td.textContent = String(val);
+      tr.appendChild(td);
+    }
+    tbodyEl.appendChild(tr);
+  }
 }
 
 function renderActiveQuestCard(card) {
@@ -490,44 +640,9 @@ function renderActiveQuestCard(card) {
 
   if (Array.isArray(gd.arrays) && gd.arrays.length > 0) {
     gd.arrays.forEach((arr, arrIdx) => {
-      const scroll = document.createElement('div');
-      scroll.className = 'tiles-scroll';
-      scroll.setAttribute('role', 'region');
-      scroll.setAttribute('aria-label', arr.label || 'Array tiles');
-
-      const row = document.createElement('div');
-      row.className = 'tiles-row';
-      if (arrIdx === 0) row.id = 'array-tiles';
-      row.style.gridTemplateColumns = `repeat(${arr.values.length}, minmax(34px, 1fr))`;
-
-      arr.values.forEach((val, i) => {
-        const tile = document.createElement('div');
-        tile.className = `tile tile-c${i % 9}`;
-        tile.dataset.index = String(i);
-
-        const bracket = document.createElement('span');
-        bracket.className = 'tile-bracket';
-        bracket.setAttribute('aria-hidden', 'true');
-
-        const idxSpan = document.createElement('span');
-        idxSpan.className = 'tile-idx';
-        idxSpan.textContent = String(i);
-
-        const valSpan = document.createElement('span');
-        valSpan.className = 'tile-val';
-        valSpan.textContent = String(val);
-
-        const chk = document.createElement('span');
-        chk.className = 'tile-check';
-        chk.setAttribute('aria-hidden', 'true');
-        chk.textContent = '✓';
-
-        tile.append(bracket, idxSpan, valSpan, chk);
-        row.appendChild(tile);
-      });
-
-      scroll.appendChild(row);
-      els.questGivenData.appendChild(scroll);
+      els.questGivenData.appendChild(
+        createArrayTilesScroll(arr.values, arrIdx === 0 ? 'array-tiles' : '', arr.label || 'Array tiles')
+      );
     });
   }
 
@@ -610,44 +725,7 @@ function createTutorAvatar() {
   const avatar = document.createElement('div');
   avatar.className = 'bot-avatar-sm';
   avatar.setAttribute('aria-hidden', 'true');
-
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgNS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('width', '20');
-  svg.setAttribute('height', '20');
-  svg.setAttribute('fill', 'none');
-
-  const eyeL = document.createElementNS(svgNS, 'circle');
-  eyeL.setAttribute('cx', '8.5');
-  eyeL.setAttribute('cy', '11');
-  eyeL.setAttribute('r', '3');
-  eyeL.setAttribute('fill', '#FFFFFF');
-
-  const eyeR = document.createElementNS(svgNS, 'circle');
-  eyeR.setAttribute('cx', '15.5');
-  eyeR.setAttribute('cy', '11');
-  eyeR.setAttribute('r', '3');
-  eyeR.setAttribute('fill', '#FFFFFF');
-
-  const pupilL = document.createElementNS(svgNS, 'circle');
-  pupilL.setAttribute('cx', '8.8');
-  pupilL.setAttribute('cy', '11');
-  pupilL.setAttribute('r', '1.4');
-  pupilL.setAttribute('fill', '#1F2340');
-
-  const pupilR = document.createElementNS(svgNS, 'circle');
-  pupilR.setAttribute('cx', '15.8');
-  pupilR.setAttribute('cy', '11');
-  pupilR.setAttribute('r', '1.4');
-  pupilR.setAttribute('fill', '#1F2340');
-
-  const beak = document.createElementNS(svgNS, 'polygon');
-  beak.setAttribute('points', '12,13.5 10,16.5 14,16.5');
-  beak.setAttribute('fill', '#FFC93C');
-
-  svg.append(eyeL, eyeR, pupilL, pupilR, beak);
-  avatar.appendChild(svg);
+  avatar.appendChild(createSvgIcon('code', 18));
   return avatar;
 }
 
@@ -678,7 +756,12 @@ function appendChatBubble({ role, text, tag = null, turn = null }) {
   if (tag) {
     const tagSpan = document.createElement('span');
     tagSpan.className = `bubble-tag ${tag.cls || ''}`;
-    tagSpan.textContent = tag.text;
+    if (tag.icon) {
+      tagSpan.appendChild(createSvgIcon(tag.icon, 13));
+    }
+    const tagLabel = document.createElement('span');
+    tagLabel.textContent = tag.text;
+    tagSpan.appendChild(tagLabel);
     meta.appendChild(tagSpan);
   }
 
@@ -695,6 +778,14 @@ function appendChatBubble({ role, text, tag = null, turn = null }) {
   });
 }
 
+function setReplayPlayButton(mode = 'play') {
+  const iconName = mode === 'pause' ? 'pause' : 'play';
+  const label = mode === 'pause' ? 'Pause' : mode === 'replay' ? 'Replay Search' : 'Play Search';
+  const span = document.createElement('span');
+  span.textContent = label;
+  els.replayPlayBtn.replaceChildren(createSvgIcon(iconName, 15), span);
+}
+
 function resetTilesToNeutral() {
   clearInterval(state.replayTimer);
   state.replayTimer = null;
@@ -702,7 +793,7 @@ function resetTilesToNeutral() {
   state.foundIndex = null;
   state.replayIndex = -1;
   els.replayBar.hidden = true;
-  els.replayPlayBtn.textContent = '▶ Play Search';
+  setReplayPlayButton('play');
 
   const tiles = Array.from(document.querySelectorAll('#array-tiles .tile'));
   for (const tile of tiles) {
@@ -715,28 +806,12 @@ function resetTilesToNeutral() {
 function renderReplayStep(stepIdx) {
   const step = state.solutionSteps[stepIdx];
   if (!step) return;
-  const tiles = Array.from(document.querySelectorAll('#array-tiles .tile'));
-  const isFoundStep = step.mid === state.foundIndex && stepIdx === state.solutionSteps.length - 1;
-
-  for (const tile of tiles) {
-    const idx = Number(tile.dataset.index);
-    tile.classList.remove('is-discarded', 'is-mid', 'is-found');
-    const bracket = tile.querySelector('.tile-bracket');
-    const markers = [];
-    if (idx === step.low) markers.push('[low');
-    if (idx === step.high) markers.push('high]');
-    if (bracket) bracket.textContent = markers.join(' ');
-
-    if (idx < step.low || idx > step.high) {
-      tile.classList.add('is-discarded');
-    }
-    if (idx === step.mid) {
-      tile.classList.add('is-mid');
-      if (isFoundStep) {
-        tile.classList.add('is-found');
-      }
-    }
-  }
+  applyStepToTileRow(
+    '#array-tiles',
+    step,
+    state.foundIndex,
+    stepIdx === state.solutionSteps.length - 1
+  );
 
   els.replayStatus.textContent = `Step ${step.iteration} of ${state.solutionSteps.length}: low=${step.low}, high=${step.high}, mid=${step.mid} (value ${step.value}) — ${step.decision}`;
 }
@@ -752,21 +827,21 @@ function toggleReplayPlay() {
   if (state.replayTimer) {
     clearInterval(state.replayTimer);
     state.replayTimer = null;
-    els.replayPlayBtn.textContent = '▶ Play Search';
+    setReplayPlayButton('play');
     return;
   }
   if (!state.solutionSteps.length) return;
   if (state.replayIndex >= state.solutionSteps.length - 1) {
     state.replayIndex = -1;
   }
-  els.replayPlayBtn.textContent = '⏸ Pause';
+  setReplayPlayButton('pause');
   advanceReplay();
   state.replayTimer = setInterval(() => {
     const hasMore = advanceReplay();
     if (!hasMore) {
       clearInterval(state.replayTimer);
       state.replayTimer = null;
-      els.replayPlayBtn.textContent = '▶ Replay Search';
+      setReplayPlayButton('replay');
     }
   }, 1300);
 }
@@ -779,7 +854,7 @@ function renderSummary(summary) {
 
   const cfg = TROPHY_CONFIG[summary.label] || TROPHY_CONFIG['Getting Started'];
   els.trophyBadge.className = `trophy-badge ${cfg.cls}`;
-  els.trophyIcon.textContent = cfg.icon;
+  els.trophyIcon.replaceChildren(createSvgIcon(cfg.icon, 17));
   els.trophyText.textContent = summary.label;
 
   els.summaryReason.textContent = summary.reason;
@@ -801,16 +876,7 @@ function renderSummary(summary) {
 
   const hasSolutionTable = Array.isArray(summary.solutionTable) && summary.solutionTable.length > 0;
   if (hasSolutionTable) {
-    els.solutionTableBody.innerHTML = '';
-    for (const row of summary.solutionTable) {
-      const tr = document.createElement('tr');
-      for (const val of [row.iteration, row.low, row.high, row.mid, row.value, row.decision]) {
-        const td = document.createElement('td');
-        td.textContent = String(val);
-        tr.appendChild(td);
-      }
-      els.solutionTableBody.appendChild(tr);
-    }
+    renderTraceTableRows(els.solutionTableBody, summary.solutionTable);
 
     const fr = summary.finalResult;
     if (fr) {
@@ -1018,40 +1084,597 @@ async function submitTurn({ message = '', showSolution = false, isRetry = false 
   }
 }
 
-async function handleGenerateCard() {
-  showBuilderError('');
-  els.builderLoading.hidden = false;
-  els.generateCardBtn.disabled = true;
-  els.regenerateCardBtn.disabled = true;
+function showFreeChatError(msg) {
+  if (!msg) {
+    els.freechatError.hidden = true;
+    els.freechatErrorText.textContent = '';
+    return;
+  }
+  els.freechatErrorText.textContent = msg;
+  els.freechatError.hidden = false;
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const cleaned = String(text)
+      .replace(/```[\s\S]*?```/g, ' code block omitted ')
+      .replace(/[*_`#]/g, '')
+      .slice(0, 1200);
+    const utterance = new SpeechSynthesisUtterance(cleaned);
+    utterance.rate = 1.02;
+    window.speechSynthesis.speak(utterance);
+  } catch {
+    // Ignore speech synthesis errors
+  }
+}
+
+function buildRichMessageContent(text) {
+  const container = document.createElement('div');
+  container.className = 'rich-message';
+  const raw = String(text || '');
+  const fenceRe = /```([a-zA-Z0-9_+#.-]*)\n?([\s\S]*?)```/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = fenceRe.exec(raw)) !== null) {
+    const before = raw.slice(lastIndex, match.index).trim();
+    if (before) {
+      const p = document.createElement('p');
+      p.className = 'rich-text-block';
+      p.textContent = before;
+      container.appendChild(p);
+    }
+    const lang = match[1] || 'Code';
+    const code = match[2].replace(/\n$/, '');
+    container.appendChild(createCodeBlock(code, lang));
+    lastIndex = fenceRe.lastIndex;
+  }
+
+  const tail = raw.slice(lastIndex).trim();
+  if (tail || container.childElementCount === 0) {
+    const p = document.createElement('p');
+    p.className = 'rich-text-block';
+    p.textContent = tail || raw;
+    container.appendChild(p);
+  }
+
+  return container;
+}
+
+function appendFreeChatBubble({ role, text, mode = 'chat' }) {
+  const row = document.createElement('div');
+  row.className = `msg-row ${role === 'learner' ? 'msg-row-learner' : 'msg-row-tutor'}`;
+
+  if (role === 'assistant') {
+    row.appendChild(createTutorAvatar());
+  }
+
+  const bubble = document.createElement('article');
+  bubble.className = `bubble ${role === 'learner' ? 'bubble-learner' : 'bubble-tutor msg-tutor-enter'}`;
+
+  const meta = document.createElement('div');
+  meta.className = 'bubble-meta';
+
+  const sender = document.createElement('span');
+  sender.textContent = role === 'learner' ? 'You' : 'A2DSA Assistant';
+  meta.appendChild(sender);
+
+  if (mode === 'analyze_solution') {
+    const badge = document.createElement('span');
+    badge.className = 'bubble-tag bubble-tag-complete';
+    badge.appendChild(createSvgIcon('shieldCheck', 13));
+    const label = document.createElement('span');
+    label.textContent = 'Solution Analysis';
+    badge.appendChild(label);
+    meta.appendChild(badge);
+  }
+
+  bubble.append(meta, buildRichMessageContent(text));
+
+  if (role === 'assistant') {
+    const actions = document.createElement('div');
+    actions.className = 'bubble-actions';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'bubble-mini-btn';
+    const copyLabel = document.createElement('span');
+    copyLabel.textContent = 'Copy';
+    copyBtn.append(createSvgIcon('copy', 12), copyLabel);
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy';
+        }, 1400);
+      } catch {
+        copyLabel.textContent = 'Copy failed';
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    if ('speechSynthesis' in window) {
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'bubble-mini-btn';
+      const speakLabel = document.createElement('span');
+      speakLabel.textContent = 'Speak';
+      speakBtn.append(createSvgIcon('volumeOn', 12), speakLabel);
+      speakBtn.addEventListener('click', () => speakText(text));
+      actions.appendChild(speakBtn);
+    }
+
+    bubble.appendChild(actions);
+  }
+
+  row.appendChild(bubble);
+  els.freechatTranscript.appendChild(row);
+  els.freechatTranscript.scrollTo({
+    top: els.freechatTranscript.scrollHeight,
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+  });
+}
+
+function updateFreeChatUiState() {
+  const disabled = state.chatLoading;
+  els.freechatInput.disabled = disabled;
+  els.chatSendBtn.disabled = disabled;
+  els.chatAnalyzeBtn.disabled = disabled;
+  els.freechatThinking.hidden = !state.chatLoading;
+  els.freechatCharCounter.textContent = `${els.freechatInput.value.length} / 6000`;
+}
+
+function initFreeChatWelcome() {
+  if (els.freechatTranscript.childElementCount > 0) return;
+  appendFreeChatBubble({
+    role: 'assistant',
+    text: 'Hi! I am A2DSA Assistant. Ask me any coding, algorithm, or general question like ChatGPT—or click Voice, speak your solution, and say "analyze solution" to transcribe and review it automatically.',
+  });
+}
+
+function resetFreeChat() {
+  state.chatHistory = [];
+  els.freechatTranscript.innerHTML = '';
+  els.freechatInput.value = '';
+  showFreeChatError('');
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  initFreeChatWelcome();
+  updateFreeChatUiState();
+}
+
+function openFreeChatScreen() {
+  showFreeChatError('');
+  initFreeChatWelcome();
+  showScreen('freechat');
+  updateFreeChatUiState();
+  els.freechatInput.focus();
+}
+
+async function submitFreeChat({ message, mode = 'chat' }) {
+  if (state.chatLoading) return;
+  const trimmed = String(message || '').trim();
+  if (!trimmed) {
+    showFreeChatError('Type or speak a question or solution first.');
+    return;
+  }
+
+  showFreeChatError('');
+  state.chatLoading = true;
+  els.freechatThinkingLabel.textContent =
+    mode === 'analyze_solution' ? 'Analyzing your solution' : 'Assistant is thinking';
+  updateFreeChatUiState();
+
+  appendFreeChatBubble({ role: 'learner', text: trimmed, mode });
+  const priorHistory = [...state.chatHistory];
+  els.freechatInput.value = '';
+  updateFreeChatUiState();
 
   try {
-    const res = await fetch('/api/build-card', {
+    const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        problemText: els.builderProblemText.value,
-        language: els.builderLanguage.value,
-        difficulty: els.builderDifficulty.value,
-        problemType: els.builderType.value,
-        userReferenceSolution: els.builderReference.value,
+        message: trimmed,
+        history: priorHistory,
+        mode,
       }),
     });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data.error || 'Could not generate Concept Card.');
+      throw new Error(data.error || 'Could not get response from AI Assistant.');
     }
-    renderBuilderReview(data);
+
+    state.chatHistory.push({ role: 'user', text: trimmed });
+    state.chatHistory.push({ role: 'assistant', text: data.reply });
+
+    appendFreeChatBubble({
+      role: 'assistant',
+      text: data.reply,
+      mode: data.mode || mode,
+    });
+
+    if (state.chatAutoSpeak) {
+      speakText(data.reply);
+    } else {
+      playTone(523.25, 0.08);
+    }
   } catch (err) {
-    showBuilderError(err.message || 'Failed to build Concept Card.');
+    showFreeChatError(err.message || 'Network error while reaching AI Assistant.');
   } finally {
-    els.builderLoading.hidden = true;
-    els.generateCardBtn.disabled = false;
-    els.regenerateCardBtn.disabled = false;
+    state.chatLoading = false;
+    updateFreeChatUiState();
+    els.freechatInput.focus();
   }
+}
+
+function createSpeechController({
+  btnEl,
+  iconEl,
+  labelEl,
+  panelEl,
+  statusEl,
+  previewEl,
+  textareaEl,
+  charCounterEl,
+  maxChars,
+  onCommand,
+}) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let listening = false;
+  let baseText = '';
+  let committedVoiceText = '';
+
+  function setVisualState(isRec, statusMsg, previewMsg) {
+    listening = isRec;
+    btnEl.setAttribute('aria-pressed', String(isRec));
+    btnEl.classList.toggle('is-recording', isRec);
+    iconEl.replaceChildren(createSvgIcon(isRec ? 'micOff' : 'mic', 17));
+    labelEl.textContent = isRec ? 'Stop' : 'Voice';
+    if (panelEl) panelEl.classList.toggle('is-listening', isRec);
+    if (statusEl && statusMsg !== undefined) {
+      statusEl.textContent = statusMsg;
+      statusEl.hidden = !statusMsg;
+    }
+    if (previewEl && previewMsg !== undefined) {
+      previewEl.textContent = previewMsg;
+    }
+  }
+
+  function appendToTextarea(prefix, addition) {
+    const cleanAdd = String(addition || '').trim();
+    const combined = [prefix.trim(), cleanAdd].filter(Boolean).join(' ');
+    textareaEl.value = combined.slice(0, maxChars);
+    if (charCounterEl) {
+      charCounterEl.textContent = `${textareaEl.value.length} / ${maxChars}`;
+    }
+  }
+
+  function stop() {
+    if (!listening && !recognition) return;
+    listening = false;
+    try {
+      recognition?.stop();
+    } catch {
+      // Ignore stop errors
+    }
+    setVisualState(false, panelEl ? 'Voice Command Ready' : '');
+  }
+
+  function start() {
+    if (!SpeechRecognition) {
+      setVisualState(
+        false,
+        'Voice Unsupported',
+        'Browser speech recognition is unavailable here. Try Chrome, Edge, or Safari, or type/paste your solution below.'
+      );
+      return;
+    }
+
+    baseText = textareaEl.value;
+    committedVoiceText = '';
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+
+    recognition.onstart = () => {
+      setVisualState(
+        true,
+        'Listening… Speak now',
+        'Listening… speak your question or solution. Say "analyze solution" or "send message" when done.'
+      );
+      playTone(440, 0.06);
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        const transcript = result[0]?.transcript || '';
+        if (!result.isFinal) {
+          interim += `${transcript} `;
+          continue;
+        }
+
+        const { command, cleanedText } = parseVoiceTranscriptCommand(transcript);
+        if (cleanedText) {
+          committedVoiceText = [committedVoiceText, cleanedText].filter(Boolean).join(' ');
+          appendToTextarea(baseText, committedVoiceText);
+        }
+
+        if (command) {
+          if (previewEl) {
+            previewEl.textContent = `Voice command detected: "${command.replace('_', ' ')}"`;
+          }
+          if (command === 'stop') {
+            stop();
+            return;
+          }
+          onCommand?.(command, textareaEl.value);
+          baseText = textareaEl.value;
+          committedVoiceText = '';
+          return;
+        }
+      }
+
+      if (interim.trim()) {
+        const livePreview = [committedVoiceText, interim.trim()].filter(Boolean).join(' ');
+        appendToTextarea(baseText, livePreview);
+        if (previewEl) {
+          previewEl.textContent = `Live transcript: ${livePreview}`;
+        }
+      }
+    };
+
+    recognition.onerror = (event) => {
+      const msg =
+        event.error === 'not-allowed'
+          ? 'Microphone permission denied. Allow mic access in your browser to use voice commands.'
+          : `Voice error: ${event.error || 'could not capture audio'}`;
+      setVisualState(false, 'Mic Stopped', msg);
+    };
+
+    recognition.onend = () => {
+      if (listening) {
+        setVisualState(false, panelEl ? 'Voice Command Ready' : '');
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      setVisualState(false, 'Mic Unavailable', 'Could not start microphone capture.');
+    }
+  }
+
+  function toggle() {
+    if (listening) {
+      stop();
+    } else {
+      start();
+    }
+  }
+
+  return { toggle, stop, isListening: () => listening };
+}
+
+function showSolverError(msg) {
+  if (!msg) {
+    els.solverError.hidden = true;
+    els.solverErrorText.textContent = '';
+    return;
+  }
+  els.solverErrorText.textContent = msg;
+  els.solverError.hidden = false;
+}
+
+function setSolverReplayPlayButton(mode = 'play') {
+  const iconName = mode === 'pause' ? 'pause' : 'play';
+  const label = mode === 'pause' ? 'Pause' : mode === 'replay' ? 'Replay Trace' : 'Play Trace';
+  const span = document.createElement('span');
+  span.textContent = label;
+  els.solverReplayPlayBtn.replaceChildren(createSvgIcon(iconName, 15), span);
+}
+
+function renderSolverReplayStep(stepIdx) {
+  const step = state.solverSteps[stepIdx];
+  if (!step) return;
+  applyStepToTileRow(
+    '#solver-array-tiles',
+    step,
+    state.solverFoundIndex,
+    stepIdx === state.solverSteps.length - 1
+  );
+  els.solverReplayStatus.textContent = `Step ${step.iteration} of ${state.solverSteps.length}: low=${step.low}, high=${step.high}, mid=${step.mid} (value ${step.value}) — ${step.decision}`;
+}
+
+function advanceSolverReplay() {
+  if (!state.solverSteps.length) return false;
+  state.solverReplayIndex = (state.solverReplayIndex + 1) % state.solverSteps.length;
+  renderSolverReplayStep(state.solverReplayIndex);
+  return state.solverReplayIndex < state.solverSteps.length - 1;
+}
+
+function toggleSolverReplay() {
+  if (state.solverReplayTimer) {
+    clearInterval(state.solverReplayTimer);
+    state.solverReplayTimer = null;
+    setSolverReplayPlayButton('play');
+    return;
+  }
+  if (!state.solverSteps.length) return;
+  if (state.solverReplayIndex >= state.solverSteps.length - 1) {
+    state.solverReplayIndex = -1;
+  }
+  setSolverReplayPlayButton('pause');
+  advanceSolverReplay();
+  state.solverReplayTimer = setInterval(() => {
+    const hasMore = advanceSolverReplay();
+    if (!hasMore) {
+      clearInterval(state.solverReplayTimer);
+      state.solverReplayTimer = null;
+      setSolverReplayPlayButton('replay');
+    }
+  }, 1200);
+}
+
+function renderSolverResult(result) {
+  clearInterval(state.solverReplayTimer);
+  state.solverReplayTimer = null;
+
+  els.solverPatternLabel.textContent = result.pattern || 'Binary Search';
+  els.solverTimeBadge.textContent = `Time: ${result.timeComplexity || 'O(log n)'}`;
+  els.solverSpaceBadge.textContent = `Space: ${result.spaceComplexity || 'O(1)'}`;
+  els.solverAnswerSummary.textContent = result.answerSummary || '';
+  els.solverExplanation.textContent = result.explanation || '';
+
+  els.solverCodeBlock.innerHTML = '';
+  if (result.code) {
+    els.solverCodeBlock.appendChild(createCodeBlock(result.code, els.solverLanguage.value));
+  }
+
+  const steps = Array.isArray(result.traceTable) ? result.traceTable : [];
+  state.solverSteps = steps;
+  state.solverFoundIndex = result.foundAtIndex ?? null;
+  state.solverReplayIndex = -1;
+
+  if (Array.isArray(result.array) && result.array.length > 0 && steps.length > 0) {
+    els.solverTilesContainer.replaceChildren(
+      createArrayTilesScroll(result.array, 'solver-array-tiles', 'Solved array trace')
+    );
+    setSolverReplayPlayButton('play');
+    els.solverTilesSection.hidden = false;
+    renderSolverReplayStep(steps.length - 1);
+    state.solverReplayIndex = steps.length - 1;
+  } else {
+    els.solverTilesContainer.innerHTML = '';
+    els.solverTilesSection.hidden = true;
+  }
+
+  if (steps.length > 0) {
+    renderTraceTableRows(els.solverTableBody, steps);
+    els.solverTableWrap.hidden = false;
+  } else {
+    els.solverTableWrap.hidden = true;
+  }
+
+  els.solverResultCard.hidden = false;
+  els.solverResultCard.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'nearest',
+  });
+}
+
+async function solveBinaryFromForm() {
+  showSolverError('');
+  els.solverLoading.hidden = false;
+  els.solverSubmitBtn.disabled = true;
+
+  try {
+    const res = await fetch('/api/solve-binary', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: els.solverQuestion.value,
+        variant: els.solverVariant.value,
+        array: els.solverArray.value,
+        target: els.solverTarget.value,
+        language: els.solverLanguage.value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Could not solve binary search question.');
+    }
+    renderSolverResult(data);
+    playTone(587.33, 0.09);
+  } catch (err) {
+    showSolverError(err.message || 'Failed to solve binary search question.');
+  } finally {
+    els.solverLoading.hidden = true;
+    els.solverSubmitBtn.disabled = false;
+  }
+}
+
+function openSolverScreen() {
+  showSolverError('');
+  showScreen('solver');
+  els.solverQuestion.focus();
 }
 
 async function initApp() {
   showScreen('start');
+  state.chatVoiceController = createSpeechController({
+    btnEl: els.chatVoiceBtn,
+    iconEl: els.chatVoiceIcon,
+    labelEl: els.chatVoiceLabel,
+    panelEl: els.voicePanel,
+    statusEl: els.voiceStatusBadge,
+    previewEl: els.voiceLivePreview,
+    textareaEl: els.freechatInput,
+    charCounterEl: els.freechatCharCounter,
+    maxChars: 6000,
+    onCommand: (cmd, currentText) => {
+      if (cmd === 'clear_input') {
+        els.freechatInput.value = '';
+        updateFreeChatUiState();
+        return;
+      }
+      if (cmd === 'clear_chat') {
+        resetFreeChat();
+        return;
+      }
+      if (cmd === 'analyze_solution') {
+        state.chatVoiceController.stop();
+        const lastUserTurn = [...state.chatHistory].reverse().find((m) => m.role === 'user');
+        const targetSolution = currentText.trim() || lastUserTurn?.text || '';
+        if (!targetSolution) {
+          showFreeChatError('Speak or paste your solution first, then say "analyze solution".');
+          return;
+        }
+        submitFreeChat({ message: targetSolution, mode: 'analyze_solution' });
+        return;
+      }
+      if (cmd === 'send') {
+        state.chatVoiceController.stop();
+        if (currentText.trim()) {
+          submitFreeChat({ message: currentText, mode: 'chat' });
+        }
+      }
+    },
+  });
+
+  state.arenaVoiceController = createSpeechController({
+    btnEl: els.arenaVoiceBtn,
+    iconEl: els.arenaVoiceIcon,
+    labelEl: els.arenaVoiceLabel,
+    panelEl: null,
+    statusEl: els.arenaVoiceStatus,
+    previewEl: els.arenaVoiceStatus,
+    textareaEl: els.input,
+    charCounterEl: els.charCounter,
+    maxChars: 1500,
+    onCommand: (cmd, currentText) => {
+      if (cmd === 'clear_input') {
+        els.input.value = '';
+        updateInputState();
+        return;
+      }
+      if (cmd === 'send' || cmd === 'analyze_solution') {
+        state.arenaVoiceController.stop();
+        if (currentText.trim() && !state.loading && !state.finished) {
+          submitTurn({ message: currentText, showSolution: false, isRetry: false });
+        }
+      }
+    },
+  });
+
   try {
     const res = await fetch('/api/samples');
     const data = await res.json();
@@ -1073,20 +1696,34 @@ els.themeToggleBtn.addEventListener('click', () => {
   document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
   els.themeToggleBtn.setAttribute('aria-pressed', String(state.darkMode));
   els.themeToggleLabel.textContent = state.darkMode ? 'Light mode' : 'Dark mode';
+  els.themeToggleIcon.replaceChildren(createSvgIcon(state.darkMode ? 'sun' : 'moon', 18));
 });
 
 els.soundToggleBtn.addEventListener('click', () => {
   state.soundEnabled = !state.soundEnabled;
   els.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
   els.soundToggleLabel.textContent = state.soundEnabled ? 'Sound: On' : 'Sound: Off';
+  els.soundToggleIcon.replaceChildren(createSvgIcon(state.soundEnabled ? 'volumeOn' : 'volumeOff', 18));
   if (state.soundEnabled) playTone(523.25, 0.09);
 });
 
+els.navHomeBtn.addEventListener('click', () => showScreen('start'));
+els.navSolverBtn.addEventListener('click', openSolverScreen);
+els.navChatBtn.addEventListener('click', openFreeChatScreen);
+els.navBuilderBtn.addEventListener('click', () => {
+  showBuilderError('');
+  showScreen('builder');
+  els.builderProblemText.focus();
+});
+
+els.openSolverBtn.addEventListener('click', openSolverScreen);
 els.openBuilderBtn.addEventListener('click', () => {
   showBuilderError('');
   showScreen('builder');
   els.builderProblemText.focus();
 });
+els.arenaOpenSolverBtn.addEventListener('click', openSolverScreen);
+els.openFreechatBtn.addEventListener('click', openFreeChatScreen);
 
 els.builderBackBtn.addEventListener('click', () => showScreen('start'));
 
@@ -1096,8 +1733,6 @@ els.trySampleBtn.addEventListener('click', () => {
   els.builderLanguage.value = 'Pseudocode';
   els.builderDifficulty.value = 'Beginner';
   els.builderType.value = 'explain';
-  els.builderReference.value =
-    'low=0, high=8; mid 4 (23) -> low=5; mid 6 (38) -> high=5; mid 5 (31) found at index 5. 3 middle elements inspected.';
   els.builderCharCounter.textContent = `${els.builderProblemText.value.length} / 4000`;
   showBuilderError('');
 });
@@ -1108,22 +1743,85 @@ els.builderProblemText.addEventListener('input', () => {
 
 els.builderForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  handleGenerateCard();
+  handleCreateOwnProblem();
 });
 
-els.regenerateCardBtn.addEventListener('click', handleGenerateCard);
+els.solverPresets.addEventListener('click', (event) => {
+  const chip = event.target.closest('.starter-chip');
+  if (!chip) return;
+  els.solverVariant.value = chip.dataset.variant || 'auto';
+  els.solverArray.value = chip.dataset.array || '';
+  els.solverTarget.value = chip.dataset.target || '';
+  els.solverQuestion.value = chip.dataset.question || '';
+  solveBinaryFromForm();
+});
 
-els.confirmUnverifiedCheckbox.addEventListener('change', () => {
-  if (state.draftBuilderResult && !state.draftBuilderResult.verified) {
-    els.startTutoringBtn.disabled = !els.confirmUnverifiedCheckbox.checked;
+els.solverForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  solveBinaryFromForm();
+});
+
+els.solverReplayPlayBtn.addEventListener('click', toggleSolverReplay);
+els.solverReplayNextBtn.addEventListener('click', () => {
+  if (state.solverReplayTimer) {
+    clearInterval(state.solverReplayTimer);
+    state.solverReplayTimer = null;
+    setSolverReplayPlayButton('play');
+  }
+  advanceSolverReplay();
+});
+
+els.freechatInput.addEventListener('input', () => {
+  els.freechatCharCounter.textContent = `${els.freechatInput.value.length} / 6000`;
+});
+
+els.freechatInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    els.freechatForm.requestSubmit();
   }
 });
 
-els.startTutoringBtn.addEventListener('click', () => {
-  if (!state.draftBuilderResult) return;
-  const editedCard = collectEditedCardFromReview();
-  startSession({ card: editedCard });
+els.freechatForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  submitFreeChat({ message: els.freechatInput.value, mode: 'chat' });
 });
+
+els.chatAnalyzeBtn.addEventListener('click', () => {
+  const lastUserTurn = [...state.chatHistory].reverse().find((m) => m.role === 'user');
+  const message = els.freechatInput.value.trim() || lastUserTurn?.text || '';
+  submitFreeChat({ message, mode: 'analyze_solution' });
+});
+
+els.chatClearBtn.addEventListener('click', resetFreeChat);
+
+els.chatSpeakToggle.addEventListener('click', () => {
+  state.chatAutoSpeak = !state.chatAutoSpeak;
+  els.chatSpeakToggle.setAttribute('aria-pressed', String(state.chatAutoSpeak));
+  els.chatSpeakLabel.textContent = state.chatAutoSpeak ? 'Read Aloud: On' : 'Read Aloud: Off';
+  if (!state.chatAutoSpeak && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+els.freechatDismissErrorBtn.addEventListener('click', () => showFreeChatError(''));
+
+els.chatStarterChips.addEventListener('click', (event) => {
+  const chip = event.target.closest('.starter-chip');
+  if (!chip) return;
+  const promptText = chip.dataset.prompt || '';
+  const mode = chip.dataset.mode || 'chat';
+  if (promptText.endsWith('\n\n')) {
+    els.freechatInput.value = promptText;
+    updateFreeChatUiState();
+    els.freechatInput.focus();
+    return;
+  }
+  submitFreeChat({ message: promptText, mode });
+});
+
+els.chatVoiceBtn.addEventListener('click', () => state.chatVoiceController?.toggle());
+els.arenaVoiceBtn.addEventListener('click', () => state.arenaVoiceController?.toggle());
 
 els.input.addEventListener('input', () => {
   els.charCounter.textContent = `${els.input.value.length} / 1500`;
@@ -1172,7 +1870,7 @@ els.replayNextBtn.addEventListener('click', () => {
   if (state.replayTimer) {
     clearInterval(state.replayTimer);
     state.replayTimer = null;
-    els.replayPlayBtn.textContent = '▶ Play Search';
+    setReplayPlayButton('play');
   }
   advanceReplay();
 });

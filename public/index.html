@@ -7,15 +7,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <div class="bg-backdrop" aria-hidden="true">
-      <div class="bg-blob bg-blob-1"></div>
-      <div class="bg-blob bg-blob-2"></div>
+      <div class="bg-glow bg-glow-1"></div>
+      <div class="bg-glow bg-glow-2"></div>
       <div class="bg-dots"></div>
     </div>
 
@@ -27,15 +27,17 @@
       <div class="header-inner">
         <div class="brand">
           <div class="mascot-badge" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-              <circle cx="32" cy="32" r="24" fill="#6C5CE7" />
-              <path d="M18 22l7 6M46 22l-7 6" stroke="#FFC93C" stroke-width="4" stroke-linecap="round" />
-              <circle cx="24" cy="32" r="6.5" fill="#FFFFFF" />
-              <circle cx="40" cy="32" r="6.5" fill="#FFFFFF" />
-              <circle cx="24.5" cy="32" r="3" fill="#1F2340" />
-              <circle cx="40.5" cy="32" r="3" fill="#1F2340" />
-              <polygon points="32,36 28.5,41 35.5,41" fill="#FFC93C" />
-              <path d="M22 46c3 2.5 17 2.5 20 0" stroke="#00C2A8" stroke-width="3" stroke-linecap="round" />
+            <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+              <defs>
+                <linearGradient id="brandGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0D9488" />
+                  <stop offset="100%" stop-color="#2563EB" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="40" height="40" rx="12" fill="url(#brandGrad)" />
+              <path d="M18 18l-5 6 5 6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M30 18l5 6-5 6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M26 15l-4 18" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" />
             </svg>
           </div>
           <div>
@@ -43,6 +45,39 @@
             <p class="subtitle" id="header-subtitle">Universal Coding &amp; DSA Tutor · Teach, Don't Tell</p>
           </div>
         </div>
+
+        <nav class="header-nav" aria-label="Workspace navigation">
+          <button type="button" id="nav-home-btn" class="nav-pill is-active">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button type="button" id="nav-solver-btn" class="nav-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>Binary Solver</span>
+          </button>
+          <button type="button" id="nav-chat-btn" class="nav-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              <path d="M12 7v4" />
+              <path d="M10 9h4" />
+            </svg>
+            <span>AI Chat</span>
+          </button>
+          <button type="button" id="nav-builder-btn" class="nav-pill">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M12 8v8" />
+              <path d="M8 12h8" />
+            </svg>
+            <span>Create Problem</span>
+          </button>
+        </nav>
 
         <div class="header-actions">
           <button
@@ -52,11 +87,13 @@
             aria-pressed="false"
             aria-label="Toggle sound effects"
           >
-            <svg class="icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>
+            <span id="sound-toggle-icon" class="btn-icon-slot" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            </span>
             <span id="sound-toggle-label">Sound: Off</span>
           </button>
 
@@ -67,9 +104,11 @@
             aria-pressed="false"
             aria-label="Toggle dark mode"
           >
-            <svg class="icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
+            <span id="theme-toggle-icon" class="btn-icon-slot" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </span>
             <span id="theme-toggle-label">Dark mode</span>
           </button>
         </div>
@@ -77,7 +116,11 @@
     </header>
 
     <div id="fallback-banner" class="fallback-banner" role="status" hidden>
-      <span aria-hidden="true">⚠️</span>
+      <svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
       <div>
         <strong>Fallback mode: AI unavailable</strong>
         <span> — Rule-based tutoring is active with the same turn and hint limits.</span>
@@ -85,43 +128,350 @@
     </div>
 
     <main id="main-content" class="main-shell">
-      <!-- SCREEN 1: QUEST PICKER -->
+      <!-- SCREEN 1: LANDING PAGE & QUEST PICKER -->
       <section id="start-screen" class="start-screen" aria-labelledby="start-heading">
-        <div class="game-card hero-card">
-          <div class="hero-copy">
-            <h2 id="start-heading">Choose your quest</h2>
-            <p>
-              Pick a built-in programming or DSA quest, or paste any coding, debugging, output-prediction, or concept problem in any language. A2DSA guides you with up to 3 progressive hints before offering the complete solution.
+        <!-- Hero Landing Showcase -->
+        <div class="game-card landing-hero">
+          <div class="landing-hero-content">
+            <span class="hero-eyebrow">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                <path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5-2.5 1 2.5 1L5 19z" />
+              </svg>
+              <span>Socratic AI Coding &amp; DSA Mentor</span>
+            </span>
+
+            <h2 id="start-heading">Master Algorithms &amp; Code Through Guided Thinking</h2>
+            <p class="landing-hero-lead">
+              Practice tracing, coding, debugging, and predicting output across multiple languages. A2DSA guides students step-by-step with up to 3 progressive hints, solves any binary search problem with live traces, and includes a voice-enabled AI assistant.
             </p>
+
+            <div class="landing-cta-row">
+              <a href="#sample-quests-section" id="explore-quests-btn" class="game-btn game-btn-teal game-btn-lg">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+                <span>Explore Sample Quests</span>
+              </a>
+              <button type="button" id="open-solver-btn" class="game-btn game-btn-primary game-btn-lg">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span>Binary Search Solver</span>
+              </button>
+              <button type="button" id="open-builder-btn" class="game-btn game-btn-secondary game-btn-lg">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+                <span>Create Your Own Problem</span>
+              </button>
+              <button type="button" id="open-freechat-btn" class="game-btn game-btn-secondary game-btn-lg">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 13h5" />
+                </svg>
+                <span>Open AI Chat (Voice)</span>
+              </button>
+            </div>
+
+            <div class="hero-metrics" aria-label="Platform highlights">
+              <div class="hero-metric-pill">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>11+ Languages</span>
+              </div>
+              <div class="hero-metric-pill">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                </svg>
+                <span>3 Progressive Hints</span>
+              </div>
+              <div class="hero-metric-pill">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Encrypted Rubrics</span>
+              </div>
+            </div>
           </div>
-          <button type="button" id="open-builder-btn" class="game-btn game-btn-primary game-btn-lg">
-            ✨ Create your own problem
-          </button>
+
+          <div class="landing-hero-visual">
+            <div class="visual-frame">
+              <img
+                src="/images/hero-learning.jpg"
+                alt="Illustration of code cards, connected algorithm search nodes, and a mentor compass"
+                loading="eager"
+              />
+            </div>
+            <div class="visual-caption-badge">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Student-First Socratic Practice</span>
+            </div>
+          </div>
         </div>
 
-        <div class="picker-section">
+        <!-- How It Works 3-Step Strip -->
+        <section class="landing-steps-section" aria-label="How A2DSA works">
+          <div class="section-heading-row">
+            <div class="section-heading-group">
+              <span class="section-icon-badge section-icon-teal" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <div>
+                <h3>How Every Quest Works</h3>
+                <p class="section-subtext">Step-by-step learning with guided hints, live binary traces, and AI chat</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="game-card step-card">
+              <div class="step-card-top">
+                <span class="step-icon-box step-icon-teal" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <path d="m10 13-2 2 2 2" />
+                    <path d="m14 17 2-2-2-2" />
+                  </svg>
+                </span>
+                <span class="step-num">01</span>
+              </div>
+              <h4>Pick a Learning Quest</h4>
+              <p>Choose from curated Python, C++, Java, and Binary Search quests—or open Binary Solver &amp; AI Chat anytime.</p>
+            </article>
+
+            <article class="game-card step-card">
+              <div class="step-card-top">
+                <span class="step-icon-box step-icon-blue" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M8 9h8" />
+                    <path d="M8 13h5" />
+                  </svg>
+                </span>
+                <span class="step-num">02</span>
+              </div>
+              <h4>Reason with Guided Hints</h4>
+              <p>Explain in prose, pseudocode, or code. Get up to 3 spoiler-free hints plus 1 neutral clarification.</p>
+            </article>
+
+            <article class="game-card step-card">
+              <div class="step-card-top">
+                <span class="step-icon-box step-icon-amber" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                    <path d="M4 22h16" />
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                  </svg>
+                </span>
+                <span class="step-num">03</span>
+              </div>
+              <h4>Unlock &amp; Replay Trace</h4>
+              <p>Earn mastery badges, inspect verified worked solutions, and step through animated algorithm traces.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Quest Modes Showcase with Feature Illustration -->
+        <section class="game-card modes-showcase" aria-label="Supported problem modes">
+          <div class="modes-visual">
+            <div class="visual-frame">
+              <img
+                src="/images/quest-modes.jpg"
+                alt="Illustration of array tracing blocks, debugging magnifying lens, and progressive hint stepping stones"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="modes-content">
+            <div class="section-heading-group">
+              <span class="section-icon-badge section-icon-blue" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </span>
+              <div>
+                <h3>Four Focused Practice Modes</h3>
+                <p class="section-subtext">Tailored rubric evaluation for every kind of CS question</p>
+              </div>
+            </div>
+
+            <div class="modes-grid">
+              <div class="mode-item">
+                <span class="mode-icon mode-icon-teal" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                </span>
+                <div>
+                  <h4>Explain &amp; Trace</h4>
+                  <p>Walk through invariants, recursion, and complexity.</p>
+                </div>
+              </div>
+
+              <div class="mode-item">
+                <span class="mode-icon mode-icon-blue" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" y1="19" x2="20" y2="19" />
+                  </svg>
+                </span>
+                <div>
+                  <h4>Write Code</h4>
+                  <p>Implement functions cleanly in Python, JS, C++, Java, Go, or Rust.</p>
+                </div>
+              </div>
+
+              <div class="mode-item">
+                <span class="mode-icon mode-icon-rose" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m8 2 1.88 1.88" />
+                    <path d="M14.12 3.88 16 2" />
+                    <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+                    <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                    <path d="M12 20v-9" />
+                    <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+                    <path d="M6 13H2" />
+                    <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+                    <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+                    <path d="M22 13h-4" />
+                    <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+                  </svg>
+                </span>
+                <div>
+                  <h4>Debug Snippets</h4>
+                  <p>Spot off-by-one errors, pointer bugs, and edge-case flaws.</p>
+                </div>
+              </div>
+
+              <div class="mode-item">
+                <span class="mode-icon mode-icon-amber" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <rect x="9" y="9" width="6" height="6" />
+                    <path d="M15 2v2" />
+                    <path d="M15 20v2" />
+                    <path d="M2 15h2" />
+                    <path d="M2 9h2" />
+                    <path d="M20 15h2" />
+                    <path d="M20 9h2" />
+                    <path d="M9 2v2" />
+                    <path d="M9 20v2" />
+                  </svg>
+                </span>
+                <div>
+                  <h4>Predict Output</h4>
+                  <p>Mental-trace memory, loops, and return values accurately.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sample Quests Picker -->
+        <div id="sample-quests-section" class="picker-section">
           <div class="picker-header">
-            <h3>Pick a sample</h3>
-            <span class="picker-note">4 ready-to-play quests</span>
+            <div class="section-heading-group">
+              <span class="section-icon-badge section-icon-amber" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </span>
+              <div>
+                <h3>Pick a Ready-to-Play Quest</h3>
+                <p class="section-subtext">Jump straight into an interactive Socratic session</p>
+              </div>
+            </div>
+            <span class="picker-note">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>4 built-in quests</span>
+            </span>
           </div>
           <div id="sample-cards-grid" class="sample-cards-grid"></div>
         </div>
+
+        <footer class="landing-footer">
+          <div class="footer-brand">
+            <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>A2DSA · Teach, Don't Tell</span>
+          </div>
+          <div class="footer-pills">
+            <span class="footer-pill">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              <span>No Server Code Execution</span>
+            </span>
+            <span class="footer-pill">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Multilingual Tutor</span>
+            </span>
+          </div>
+        </footer>
       </section>
 
-      <!-- SCREEN 2: CARD BUILDER -->
+      <!-- SCREEN 2: CREATE YOUR OWN PROBLEM (STUDENT PRACTICE) -->
       <section id="builder-screen" class="builder-screen" aria-labelledby="builder-heading" hidden>
         <div class="game-card builder-card">
           <div class="card-top">
-            <div>
-              <h2 id="builder-heading">Create Your Own Problem</h2>
-              <p class="arena-note">Paste any coding, debugging, complexity, SQL, or DSA question.</p>
+            <div class="heading-with-icon">
+              <span class="section-icon-badge section-icon-teal" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="builder-heading">Create Your Own Problem</h2>
+                <p class="arena-note">Paste any coding, debugging, complexity, SQL, or DSA question and start practicing step-by-step.</p>
+              </div>
             </div>
             <div class="builder-top-actions">
               <button type="button" id="try-sample-btn" class="game-btn game-btn-sm game-btn-teal">
-                Try sample
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 4-1 1 4 4 1-1a2.83 2.83 0 1 0-4-4z" />
+                  <path d="m13 6-8.5 8.5a2.12 2.12 0 1 0 3 3L16 9" />
+                </svg>
+                <span>Try sample</span>
               </button>
               <button type="button" id="builder-back-btn" class="game-btn game-btn-sm game-btn-ghost">
-                ← Back
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span>Back</span>
               </button>
             </div>
           </div>
@@ -161,115 +511,23 @@
               </div>
             </div>
 
-            <div class="field-group">
-              <label for="builder-reference">My reference solution / notes (optional)</label>
-              <textarea
-                id="builder-reference"
-                rows="3"
-                maxlength="4000"
-                placeholder="Optional: paste your authoritative solution or grading notes. If left blank, A2DSA generates and independently verifies the solution."
-              ></textarea>
-            </div>
-
             <div id="builder-error" class="error-toast" role="alert" hidden>
               <p id="builder-error-text" class="error-toast-text"></p>
             </div>
 
             <div class="builder-submit-row">
               <button type="submit" id="generate-card-btn" class="game-btn game-btn-primary">
-                Generate Concept Card
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Start Problem Practice</span>
               </button>
               <span id="builder-loading" class="builder-loading" role="status" aria-live="polite" hidden>
-                Generating &amp; verifying card…
+                Preparing your practice session…
               </span>
             </div>
           </form>
         </div>
-
-        <!-- EDITABLE REVIEW PANEL -->
-        <section id="builder-review" class="game-card review-card" aria-labelledby="review-heading" hidden>
-          <div class="card-top">
-            <div>
-              <h2 id="review-heading">Review Generated Card</h2>
-              <p class="arena-note">Edit rubric items or hints before starting the quest.</p>
-            </div>
-            <span id="verify-status-pill" class="verify-pill"></span>
-          </div>
-
-          <div id="verify-warning-box" class="verify-warning" role="alert" hidden>
-            <p><strong>⚠️ Reference answer could not be verified; please review it</strong></p>
-            <label class="confirm-checkbox">
-              <input type="checkbox" id="confirm-unverified-checkbox" />
-              <span>I have reviewed and confirmed the reference answer in Teacher view before starting.</span>
-            </label>
-          </div>
-
-          <div class="review-fields">
-            <div class="builder-grid-2">
-              <div class="field-group">
-                <label for="review-title">Quest title</label>
-                <input type="text" id="review-title" />
-              </div>
-              <div class="field-group">
-                <label for="review-objective">Learning objective</label>
-                <input type="text" id="review-objective" />
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="review-statement">Problem statement</label>
-              <textarea id="review-statement" rows="3"></textarea>
-            </div>
-
-            <div class="field-group">
-              <label>Editable rubric requirements</label>
-              <div id="review-rubric-list" class="review-rubric-list"></div>
-            </div>
-
-            <div class="builder-grid-3">
-              <div class="field-group">
-                <label for="review-hint1">Hint 1 direction</label>
-                <textarea id="review-hint1" rows="2"></textarea>
-              </div>
-              <div class="field-group">
-                <label for="review-hint2">Hint 2 direction</label>
-                <textarea id="review-hint2" rows="2"></textarea>
-              </div>
-              <div class="field-group">
-                <label for="review-hint3">Hint 3 direction</label>
-                <textarea id="review-hint3" rows="2"></textarea>
-              </div>
-            </div>
-
-            <details id="teacher-view-details" class="teacher-view-details">
-              <summary>Teacher view (collapsed by default — learners should not open this)</summary>
-              <p class="teacher-note">
-                Editing the reference answer or protected facts updates what the tutor grades against and shields from hints.
-              </p>
-              <div class="field-group">
-                <label for="review-reference">Reference answer</label>
-                <textarea id="review-reference" rows="4"></textarea>
-              </div>
-              <div class="field-group">
-                <label for="review-facts">Protected answer facts (comma-separated, blocked in hints)</label>
-                <input type="text" id="review-facts" />
-              </div>
-              <div class="field-group">
-                <label for="review-notes">Concept notes</label>
-                <textarea id="review-notes" rows="3"></textarea>
-              </div>
-            </details>
-          </div>
-
-          <div class="review-actions">
-            <button type="button" id="regenerate-card-btn" class="game-btn game-btn-secondary">
-              ↻ Regenerate
-            </button>
-            <button type="button" id="start-tutoring-btn" class="game-btn game-btn-primary">
-              ▶ Start tutoring
-            </button>
-          </div>
-        </section>
       </section>
 
       <!-- SCREEN 3: ACTIVE TUTORING ARENA -->
@@ -277,16 +535,40 @@
         <section class="left-column" aria-label="Quest and progress">
           <section class="game-card quest-card" aria-labelledby="quest-heading">
             <div class="card-top">
-              <div>
-                <h2 id="quest-heading">Practice Quest</h2>
-                <div class="quest-badges">
-                  <span id="quest-lang-badge" class="meta-badge meta-badge-lang"></span>
-                  <span id="quest-type-badge" class="meta-badge"></span>
+              <div class="heading-with-icon">
+                <span class="section-icon-badge section-icon-teal" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="6" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="quest-heading">Practice Quest</h2>
+                  <div class="quest-badges">
+                    <span id="quest-lang-badge" class="meta-badge meta-badge-lang"></span>
+                    <span id="quest-type-badge" class="meta-badge"></span>
+                  </div>
                 </div>
               </div>
-              <button type="button" id="change-quest-btn" class="game-btn game-btn-sm game-btn-ghost">
-                Quests
-              </button>
+              <div class="arena-top-actions">
+                <button type="button" id="arena-open-solver-btn" class="game-btn game-btn-sm game-btn-teal" title="Solve any custom binary search question">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <span>Solver</span>
+                </button>
+                <button type="button" id="change-quest-btn" class="game-btn game-btn-sm game-btn-ghost">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                  <span>Quests</span>
+                </button>
+              </div>
             </div>
 
             <p id="quest-statement" class="quest-statement"></p>
@@ -299,7 +581,11 @@
                   ▶ Play Search
                 </button>
                 <button type="button" id="replay-next-btn" class="game-btn game-btn-sm game-btn-ghost">
-                  Next Step
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 4 15 12 5 20 5 4" />
+                    <line x1="19" y1="5" x2="19" y2="19" />
+                  </svg>
+                  <span>Next Step</span>
                 </button>
               </div>
               <p id="replay-status" class="replay-status" aria-live="polite">
@@ -308,13 +594,30 @@
             </div>
 
             <div class="checklist-box">
-              <h3>Quest checklist</h3>
+              <div class="checklist-heading">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+                <h3>Quest checklist</h3>
+              </div>
               <ol id="quest-checklist" class="quest-checklist"></ol>
             </div>
           </section>
 
           <section class="game-card hud-card" aria-labelledby="hud-heading">
-            <h2 id="hud-heading">Progress</h2>
+            <div class="heading-with-icon hud-heading-row">
+              <span class="section-icon-badge section-icon-amber" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </span>
+              <h2 id="hud-heading">Progress</h2>
+            </div>
             <div class="hud-meters" role="status" aria-live="polite">
               <div class="hud-row" id="hud-turns-row">
                 <div class="hud-tokens" id="turn-tokens" aria-hidden="true">
@@ -359,12 +662,23 @@
         <section class="right-column" aria-label="Chat and summary">
           <section class="game-card chat-card" aria-labelledby="arena-heading">
             <div class="card-top">
-              <div>
-                <h2 id="arena-heading">Chat Arena</h2>
-                <p class="arena-note">A2DSA guides you step by step—any language or prose accepted.</p>
+              <div class="heading-with-icon">
+                <span class="section-icon-badge section-icon-blue" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                <div>
+                  <h2 id="arena-heading">Chat Arena</h2>
+                  <p class="arena-note">A2DSA guides you step by step—any language or prose accepted.</p>
+                </div>
               </div>
               <button type="button" id="top-reset-btn" class="game-btn game-btn-sm game-btn-ghost">
-                ↻ Start New Run
+                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                <span>Start New Run</span>
               </button>
             </div>
 
@@ -379,12 +693,9 @@
 
             <div id="thinking-indicator" class="thinking-row" role="status" aria-live="polite" hidden>
               <div class="bot-avatar-sm" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <circle cx="8.5" cy="11" r="3" fill="#FFFFFF" />
-                  <circle cx="15.5" cy="11" r="3" fill="#FFFFFF" />
-                  <circle cx="8.8" cy="11" r="1.4" fill="#1F2340" />
-                  <circle cx="15.8" cy="11" r="1.4" fill="#1F2340" />
-                  <polygon points="12,13.5 10,16.5 14,16.5" fill="#FFC93C" />
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
                 </svg>
               </div>
               <div class="thinking-bubble">
@@ -396,7 +707,11 @@
             <div id="solution-offer-bar" class="solution-offer-bar" role="region" aria-label="Complete solution option" hidden>
               <span>Ready for the complete worked solution, or want one last try?</span>
               <button type="button" id="offer-solution-btn" class="game-btn game-btn-sm game-btn-teal">
-                Show Complete Solution
+                <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Show Complete Solution</span>
               </button>
             </div>
 
@@ -435,14 +750,33 @@
                   <kbd>Tab</kbd> indents · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> / <kbd>Cmd</kbd>+<kbd>Enter</kbd> submits
                 </p>
                 <div class="dock-buttons">
+                  <button type="button" id="arena-voice-btn" class="game-btn game-btn-ghost" aria-pressed="false" title="Speak your answer into the chat box">
+                    <span id="arena-voice-icon" class="btn-icon-slot" aria-hidden="true">
+                      <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="22" />
+                      </svg>
+                    </span>
+                    <span id="arena-voice-label">Voice</span>
+                  </button>
                   <button type="button" id="show-solution-btn" class="game-btn game-btn-secondary">
-                    Show Solution
+                    <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>Show Solution</span>
                   </button>
                   <button type="submit" id="submit-btn" class="game-btn game-btn-primary">
-                    Submit
+                    <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="22" y1="2" x2="11" y2="13" />
+                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                    <span>Submit</span>
                   </button>
                 </div>
               </div>
+              <p id="arena-voice-status" class="voice-inline-status" role="status" aria-live="polite" hidden></p>
             </form>
           </section>
 
@@ -453,7 +787,15 @@
             hidden
           >
             <div class="summary-top">
-              <h2 id="summary-heading">Level Complete</h2>
+              <div class="heading-with-icon">
+                <span class="section-icon-badge section-icon-amber" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                </span>
+                <h2 id="summary-heading">Level Complete</h2>
+              </div>
               <div id="trophy-badge" class="trophy-badge">
                 <span id="trophy-icon" class="trophy-icon" aria-hidden="true"></span>
                 <span id="trophy-text" class="trophy-text"></span>
@@ -461,13 +803,19 @@
             </div>
 
             <div class="summary-reason-card">
-              <h3>What you demonstrated</h3>
+              <div class="summary-subhead">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                <h3>What you demonstrated</h3>
+              </div>
               <p id="summary-reason"></p>
             </div>
 
             <div class="next-quest-card">
               <div class="next-step-title next-quest-title">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
                   <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
                   <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
@@ -479,7 +827,13 @@
             </div>
 
             <div id="solution-section" class="solution-section" hidden>
-              <h3>Worked Solution</h3>
+              <div class="summary-subhead">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <h3>Worked Solution</h3>
+              </div>
               <div id="solution-reference-block" class="solution-reference-block"></div>
               <div id="solution-table-wrap" class="table-scroll" hidden>
                 <table class="solution-table">
@@ -502,7 +856,7 @@
 
             <div class="summary-cta">
               <button type="button" id="new-run-btn" class="game-btn game-btn-primary game-btn-lg">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="23 4 23 10 17 10" />
                   <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                 </svg>
@@ -510,6 +864,363 @@
               </button>
             </div>
           </section>
+        </section>
+      </section>
+
+      <!-- SCREEN 4: CHATGPT-STYLE AI ASSISTANT & VOICE SOLUTION ANALYZER -->
+      <section id="freechat-screen" class="freechat-screen" aria-labelledby="freechat-heading" hidden>
+        <section class="game-card freechat-card">
+          <div class="card-top">
+            <div class="heading-with-icon">
+              <span class="section-icon-badge section-icon-blue" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  <path d="M12 7v4" />
+                  <path d="M10 9h4" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="freechat-heading">AI Chat Assistant</h2>
+                <p class="arena-note">Ask anything like ChatGPT, paste code, or speak your solution &amp; say &ldquo;analyze solution&rdquo;.</p>
+              </div>
+            </div>
+
+            <div class="freechat-top-actions">
+              <button type="button" id="chat-speak-toggle" class="icon-toggle-btn" aria-pressed="false" title="Auto-read assistant replies aloud">
+                <span id="chat-speak-icon" class="btn-icon-slot" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  </svg>
+                </span>
+                <span id="chat-speak-label">Read Aloud: Off</span>
+              </button>
+
+              <button type="button" id="chat-clear-btn" class="game-btn game-btn-sm game-btn-ghost">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                <span>New Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-starter-chips" class="chat-starter-chips" aria-label="Quick prompts">
+            <button type="button" class="starter-chip starter-chip-highlight" data-mode="analyze_solution" data-prompt="Analyze this solution for correctness, edge cases, and time/space complexity:&#10;&#10;">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Analyze my solution</span>
+            </button>
+            <button type="button" class="starter-chip" data-mode="chat" data-prompt="Explain the time and space complexity of Binary Search vs Linear Search with an example.">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+              <span>Explain Big-O complexity</span>
+            </button>
+            <button type="button" class="starter-chip" data-mode="chat" data-prompt="Help me debug this code snippet and explain why it fails:&#10;&#10;">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+              <span>Debug a code snippet</span>
+            </button>
+            <button type="button" class="starter-chip" data-mode="chat" data-prompt="Write a clean, well-commented solution in Python for two-sum using a hash map.">
+              <svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>Write clean code</span>
+            </button>
+          </div>
+
+          <div
+            id="freechat-transcript"
+            class="chat-transcript freechat-transcript"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-label="AI Chat conversation"
+          ></div>
+
+          <div id="freechat-thinking" class="thinking-row" role="status" aria-live="polite" hidden>
+            <div class="bot-avatar-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <div class="thinking-bubble">
+              <span id="freechat-thinking-label">Assistant is thinking</span>
+              <span class="bouncing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+          </div>
+
+          <div id="freechat-error" class="error-toast" role="alert" hidden>
+            <p id="freechat-error-text" class="error-toast-text"></p>
+            <div class="error-toast-actions">
+              <button type="button" id="freechat-dismiss-error-btn" class="game-btn game-btn-sm game-btn-ghost">
+                Dismiss
+              </button>
+            </div>
+          </div>
+
+          <!-- Voice Command & Live Transcript Bar -->
+          <div id="voice-panel" class="voice-panel">
+            <div class="voice-panel-top">
+              <div class="voice-status-group">
+                <span id="voice-live-dot" class="voice-dot" aria-hidden="true"></span>
+                <span id="voice-status-badge" class="voice-status-badge">Voice Command Ready</span>
+              </div>
+              <div class="voice-commands-help" aria-label="Supported voice commands">
+                <span class="voice-cmd-pill">Say <strong>&ldquo;analyze solution&rdquo;</strong></span>
+                <span class="voice-cmd-pill">Say <strong>&ldquo;send message&rdquo;</strong></span>
+                <span class="voice-cmd-pill">Say <strong>&ldquo;clear input&rdquo;</strong></span>
+                <span class="voice-cmd-pill">Say <strong>&ldquo;stop listening&rdquo;</strong></span>
+              </div>
+            </div>
+            <p id="voice-live-preview" class="voice-live-preview" aria-live="polite">
+              Click <strong>Voice</strong>, speak your question or solution, and say <strong>&ldquo;analyze solution&rdquo;</strong> to transcribe and evaluate it automatically.
+            </p>
+          </div>
+
+          <form id="freechat-form" class="input-dock" novalidate>
+            <div class="dock-header">
+              <label for="freechat-input">Your prompt or solution transcript</label>
+              <span id="freechat-char-counter" class="char-counter">0 / 6000</span>
+            </div>
+
+            <textarea
+              id="freechat-input"
+              class="code-friendly-textarea freechat-textarea"
+              rows="4"
+              maxlength="6000"
+              placeholder="Ask anything (like ChatGPT), paste code, or use Voice to transcribe your spoken solution..."
+            ></textarea>
+
+            <div class="dock-footer">
+              <p class="dock-help">
+                <kbd>Enter</kbd> sends · <kbd>Shift</kbd>+<kbd>Enter</kbd> newline · Voice command: <code>analyze solution</code>
+              </p>
+              <div class="dock-buttons">
+                <button type="button" id="chat-voice-btn" class="game-btn game-btn-ghost" aria-pressed="false">
+                  <span id="chat-voice-icon" class="btn-icon-slot" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" y1="19" x2="12" y2="22" />
+                    </svg>
+                  </span>
+                  <span id="chat-voice-label">Voice</span>
+                </button>
+                <button type="button" id="chat-analyze-btn" class="game-btn game-btn-teal">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>Analyze Solution</span>
+                </button>
+                <button type="submit" id="chat-send-btn" class="game-btn game-btn-primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                  <span>Send</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <!-- SCREEN 5: UNIVERSAL BINARY SEARCH SOLVER -->
+      <section id="solver-screen" class="solver-screen" aria-labelledby="solver-heading" hidden>
+        <section class="game-card solver-input-card">
+          <div class="card-top">
+            <div class="heading-with-icon">
+              <span class="section-icon-badge section-icon-teal" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="solver-heading">Universal Binary Search Solver</h2>
+                <p class="arena-note">Solve ANY binary search question—exact search, bounds, rotated arrays, peak element, integer sqrt, or word problems—with live trace replay and code.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="solver-presets" class="chat-starter-chips" aria-label="Binary search presets">
+            <button type="button" class="starter-chip starter-chip-highlight" data-variant="standard" data-array="3, 8, 12, 17, 23, 31, 38, 42, 56" data-target="31" data-question="Find target 31 in sorted array [3, 8, 12, 17, 23, 31, 38, 42, 56]">
+              <span>Standard Search</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="standard" data-array="2, 5, 9, 14, 20, 27" data-target="15" data-question="Search for missing target 15 in [2, 5, 9, 14, 20, 27]">
+              <span>Missing Target</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="lower_bound" data-array="1, 2, 2, 2, 4, 7, 9" data-target="2" data-question="Find first occurrence (lower bound) of 2 in [1, 2, 2, 2, 4, 7, 9]">
+              <span>First Occurrence</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="upper_bound" data-array="1, 2, 2, 2, 4, 7, 9" data-target="2" data-question="Find last occurrence (upper bound) of 2 in [1, 2, 2, 2, 4, 7, 9]">
+              <span>Last Occurrence</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="insert_position" data-array="1, 3, 5, 6" data-target="4" data-question="Find insert position for target 4 in [1, 3, 5, 6]">
+              <span>Insert Position</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="rotated_search" data-array="15, 18, 2, 3, 6, 12" data-target="3" data-question="Search target 3 in rotated sorted array [15, 18, 2, 3, 6, 12]">
+              <span>Rotated Array Search</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="find_min_rotated" data-array="4, 5, 6, 7, 0, 1, 2" data-target="" data-question="Find minimum element in rotated sorted array [4, 5, 6, 7, 0, 1, 2]">
+              <span>Min in Rotated</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="peak_element" data-array="1, 3, 7, 12, 9, 4, 2" data-target="" data-question="Find peak element in [1, 3, 7, 12, 9, 4, 2]">
+              <span>Peak Element</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="sqrt_integer" data-array="" data-target="37" data-question="Find floor(sqrt(37)) using binary search">
+              <span>Integer Sqrt(37)</span>
+            </button>
+            <button type="button" class="starter-chip" data-variant="word_problem" data-array="" data-target="" data-question="Koko loves to eat bananas. There are piles [3, 6, 7, 11] and h = 8 hours. Find the minimum integer eating speed k using binary search on answer.">
+              <span>Binary Search on Answer</span>
+            </button>
+          </div>
+
+          <form id="solver-form" class="builder-form" novalidate>
+            <div class="field-group">
+              <label for="solver-question">Binary Search Question (any variant or word problem)</label>
+              <textarea
+                id="solver-question"
+                rows="3"
+                maxlength="4000"
+                placeholder="Paste any binary search problem, e.g. 'Find target 23 in [2, 5, 8, 12, 16, 23, 38]' or 'Search 3 in rotated array [4,5,6,7,0,1,2]' or 'Koko eating bananas'..."
+              ></textarea>
+            </div>
+
+            <div class="solver-inputs-grid">
+              <div class="field-group">
+                <label for="solver-variant">Variant</label>
+                <select id="solver-variant">
+                  <option value="auto">Auto-detect from question</option>
+                  <option value="standard">Standard Sorted Search</option>
+                  <option value="lower_bound">First Occurrence / Lower Bound</option>
+                  <option value="upper_bound">Last Occurrence / Upper Bound</option>
+                  <option value="insert_position">Search Insert Position</option>
+                  <option value="rotated_search">Search in Rotated Sorted Array</option>
+                  <option value="find_min_rotated">Minimum in Rotated Sorted Array</option>
+                  <option value="peak_element">Find Peak Element</option>
+                  <option value="sqrt_integer">Integer Square Root (Binary on Answer)</option>
+                  <option value="word_problem">AI Solver (Word / 2D / Answer-Space)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="solver-array">Array (optional, comma-separated)</label>
+                <input type="text" id="solver-array" placeholder="e.g. 2, 5, 8, 12, 16, 23, 38" />
+              </div>
+              <div class="field-group">
+                <label for="solver-target">Target / n (optional)</label>
+                <input type="text" id="solver-target" placeholder="e.g. 23" />
+              </div>
+              <div class="field-group">
+                <label for="solver-language">Code Language</label>
+                <select id="solver-language">
+                  <option value="Python">Python</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="C++">C++</option>
+                  <option value="Java">Java</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="solver-error" class="error-toast" role="alert" hidden>
+              <p id="solver-error-text" class="error-toast-text"></p>
+            </div>
+
+            <div class="builder-submit-row">
+              <button type="submit" id="solver-submit-btn" class="game-btn game-btn-primary">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Solve Binary Question</span>
+              </button>
+              <span id="solver-loading" class="builder-loading" role="status" aria-live="polite" hidden>
+                Solving binary question…
+              </span>
+            </div>
+          </form>
+        </section>
+
+        <!-- SOLVER OUTPUT -->
+        <section id="solver-result-card" class="game-card solver-result-card" aria-labelledby="solver-result-heading" hidden>
+          <div class="summary-top">
+            <div class="heading-with-icon">
+              <span class="section-icon-badge section-icon-blue" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </span>
+              <div>
+                <h2 id="solver-result-heading">Solved Binary Search Trace</h2>
+                <p id="solver-pattern-label" class="arena-note"></p>
+              </div>
+            </div>
+            <div class="solver-complexity-badges">
+              <span id="solver-time-badge" class="meta-badge meta-badge-lang">Time: O(log n)</span>
+              <span id="solver-space-badge" class="meta-badge meta-badge-diff">Space: O(1)</span>
+            </div>
+          </div>
+
+          <div class="summary-reason-card">
+            <h3>Final Answer</h3>
+            <p id="solver-answer-summary"></p>
+          </div>
+
+          <div id="solver-tiles-section" class="solver-tiles-section" hidden>
+            <div id="solver-tiles-container"></div>
+            <div class="replay-bar">
+              <div class="replay-controls">
+                <button type="button" id="solver-replay-play-btn" class="game-btn game-btn-sm game-btn-teal">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                  <span>Play Trace</span>
+                </button>
+                <button type="button" id="solver-replay-next-btn" class="game-btn game-btn-sm game-btn-ghost">
+                  <svg class="ui-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 4 15 12 5 20 5 4" />
+                    <line x1="19" y1="5" x2="19" y2="19" />
+                  </svg>
+                  <span>Next Step</span>
+                </button>
+              </div>
+              <p id="solver-replay-status" class="replay-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div id="solver-table-wrap" class="table-scroll" hidden>
+            <table class="solution-table">
+              <caption>Step-by-step binary search iterations</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Iteration</th>
+                  <th scope="col">Low</th>
+                  <th scope="col">High</th>
+                  <th scope="col">Mid</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="solver-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="next-quest-card">
+            <h3>Step-by-Step Explanation</h3>
+            <p id="solver-explanation"></p>
+          </div>
+
+          <div id="solver-code-block" class="solver-code-block"></div>
         </section>
       </section>
     </main>

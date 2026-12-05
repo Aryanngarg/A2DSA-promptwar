@@ -3,9 +3,11 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import buildCardHandler from '../api/build-card.js';
+import chatHandler from '../api/chat.js';
 import healthHandler from '../api/health.js';
 import samplesHandler from '../api/samples.js';
 import sessionHandler from '../api/session.js';
+import solveBinaryHandler from '../api/solve-binary.js';
 import turnHandler from '../api/turn.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +36,10 @@ const MIME_TYPES = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
 };
 
 function enhanceRes(res) {
@@ -71,6 +77,12 @@ const server = http.createServer(async (req, res) => {
   }
   if (urlPath === '/api/turn') {
     return turnHandler(req, res);
+  }
+  if (urlPath === '/api/chat') {
+    return chatHandler(req, res);
+  }
+  if (urlPath === '/api/solve-binary') {
+    return solveBinaryHandler(req, res);
   }
 
   const safePath = path.normalize(urlPath === '/' ? '/index.html' : urlPath);

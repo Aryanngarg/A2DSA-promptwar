@@ -8,11 +8,12 @@ A universal, Socratic AI tutor for **any programming language and any CS/DSA top
 
 ```text
 Browser (/public)
-  ├─ Quest Picker: 4 built-in sample cards (GET /api/samples) or Card Builder
-  ├─ Card Builder: POST /api/build-card
-  │     ├─ Sanitize & Safety Filter (<problem_text>, max 4000 chars)
-  │     ├─ Gemini Call 1: Generate structured Concept Card (rubric, reference, hint_plan)
-  │     └─ Gemini Call 2 (if no user reference): Solve independently & compare answers
+  ├─ Quest Picker: 4 built-in sample quests (GET /api/samples)
+  ├─ Universal Binary Search Solver: POST /api/solve-binary
+  │     ├─ Deterministic step-by-step trace & array visualizer (standard, bounds, rotated, peak, sqrt)
+  │     └─ AI fallback solver for arbitrary binary search word problems
+  ├─ AI Chat Assistant (with Voice Commands): POST /api/chat
+  │     └─ General ChatGPT-style Q&A + voice transcript & "analyze solution" command
   ├─ Start Quest: POST /api/session
   │     └─ Encrypts { card, state } with AES-256-GCM (2h TTL) -> returns public card + token
   └─ Tutoring Turn: POST /api/turn ({ token, message, showSolution })
@@ -40,16 +41,6 @@ Browser (/public)
   2. **Python: Reverse a String** (`Python`, `code`)
   3. **C++: Pointers & Dereferencing** (`C++`, `predict_output`)
   4. **Java: Debug Array Sum Loop** (`Java`, `debug`)
-
----
-
-## How Generated Cards Are Verified
-
-1. **Authoritative User Reference**: If you supply your own reference solution or notes in the Card Builder, Gemini builds the rubric, protected `final_answer_facts`, and `hint_plan` directly from your solution (`verificationStatus: "user_supplied"`).
-2. **Independent Two-Call Verification**: If no reference solution is supplied, the Card Builder runs a **second independent Gemini call** that solves `<problem_text>` from scratch without seeing the first card's answer. If their final answers disagree, the review UI displays:
-   > **"Reference answer could not be verified; please review it"**
-   and requires you to inspect/edit the card or check the confirmation box before starting tutoring.
-3. **Teacher View**: On the review screen, `reference_answer`, `final_answer_facts`, and `notes` remain collapsed inside a **Teacher view** accordion so learners do not spoil themselves.
 
 ---
 
